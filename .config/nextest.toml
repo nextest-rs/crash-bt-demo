@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: 0BSD
+experimental = ["wrapper-scripts"]
+
+[scripts.wrapper.crash-gdb]
+command = { command-line = "crash-backtrace.sh", relative-to = "workspace-root" }
+
+[scripts.wrapper.crash-preload]
+command = { command-line = "crash-backtrace-preload.sh", relative-to = "workspace-root" }
+
+[[profile.default.scripts]]
+filter = "all()"
+run-wrapper = "crash-preload"
+
+[[profile.gdb.scripts]]
+filter = "all()"
+run-wrapper = "crash-gdb"
+
+[profile.nowrap]

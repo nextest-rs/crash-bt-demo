@@ -1,0 +1,17 @@
+[package]
+name = "crash-bt-demo"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "0BSD"
+
+# Empty table so cargo treats this as its own workspace root and does not walk
+# up into the nextest workspace.
+[workspace]
+
+[lib]
+doctest = false
+
+[profile.dev]
+# Keep frame pointers and debuginfo so gdb can unwind cleanly.
+debug = true
